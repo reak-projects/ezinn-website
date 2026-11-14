@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+const DESKTOP_NAV_BREAKPOINT = 960;
+
 export default function Navbar({ onDemoClick }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,7 +27,7 @@ export default function Navbar({ onDemoClick }) {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 767 && mobileMenuOpen) {
+      if (window.innerWidth > DESKTOP_NAV_BREAKPOINT && mobileMenuOpen) {
         setMobileMenuOpen(false);
       }
     };

@@ -32,6 +32,10 @@
   flex-direction: column;
 }
 
+.simulator-shell:has(.is-manager-view) {
+  width: min(100%, 1320px);
+}
+
 .sim-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -192,6 +196,208 @@
   place-items: center;
 }
 
+.simulator-content.is-manager-view {
+  width: min(100%, 1120px);
+  place-items: start stretch;
+}
+
+.sim-manager-screen {
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.sim-manager-screen .sim-screen-heading {
+  margin-bottom: 20px;
+}
+
+.sim-manager-screen .sim-screen-heading h1 {
+  margin-top: 8px;
+}
+
+.sim-manager-section {
+  margin-top: 28px;
+}
+
+.sim-manager-section h2 {
+  margin-bottom: 12px;
+  color: var(--sim-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.sim-manager-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-manager-metric {
+  display: grid;
+  min-width: 0;
+  min-height: 106px;
+  align-content: space-between;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--sim-line);
+  border-radius: 9px;
+  background: #fcfdfc;
+}
+
+.sim-manager-metric span {
+  color: var(--sim-muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+.sim-manager-metric strong {
+  color: var(--sim-teal-dark);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sim-manager-record-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sim-manager-record,
+.sim-manager-room {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--sim-line);
+  border-radius: 9px;
+  background: #fcfdfc;
+}
+
+.sim-manager-record-heading,
+.sim-manager-room {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sim-manager-record-heading > div,
+.sim-manager-room > div {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.sim-manager-record-heading strong,
+.sim-manager-room strong {
+  color: var(--sim-ink);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.sim-manager-record-heading > div > span,
+.sim-manager-room > div > span {
+  color: var(--sim-muted);
+  font-size: 0.77rem;
+  overflow-wrap: anywhere;
+}
+
+.sim-manager-status {
+  display: inline-flex;
+  min-height: 26px;
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(194, 154, 98, 0.13);
+  color: #80613a;
+  font-size: 0.66rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.sim-manager-status.is-checked-in,
+.sim-manager-status.is-confirmed,
+.sim-manager-status.is-simulated-approved,
+.sim-manager-status.is-room-available,
+.sim-manager-status.is-room-online {
+  background: rgba(8, 127, 131, 0.1);
+  color: var(--sim-teal-dark);
+}
+
+.sim-manager-status.is-checked-out,
+.sim-manager-status.is-simulated-declined,
+.sim-manager-status.is-room-offline {
+  background: rgba(183, 71, 61, 0.1);
+  color: #a53d34;
+}
+
+.sim-manager-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.sim-manager-details div {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.sim-manager-details dt {
+  color: var(--sim-muted);
+  font-size: 0.68rem;
+}
+
+.sim-manager-details dd {
+  color: var(--sim-ink);
+  font-size: 0.8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sim-manager-record-note,
+.sim-manager-simulated-label {
+  display: block;
+  margin-top: 12px;
+  color: var(--sim-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.sim-manager-simulated-label {
+  color: #80613a;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+.sim-manager-ticket-description {
+  margin-top: 13px;
+  color: var(--sim-ink);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sim-manager-room-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-manager-room {
+  align-items: center;
+}
+
+.sim-manager-empty {
+  margin: 9px 0 0;
+  color: var(--sim-muted);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
 .sim-screen {
   width: 100%;
   padding: clamp(26px, 5vw, 56px);
@@ -339,7 +545,9 @@
   font-weight: 650;
 }
 
-.sim-field input {
+.sim-field input,
+.sim-field select,
+.sim-field textarea {
   width: 100%;
   min-height: 56px;
   padding: 14px 16px;
@@ -353,18 +561,53 @@
   transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
+.sim-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
 .sim-field input::placeholder {
   color: #9aa4a5;
 }
 
-.sim-field input:focus {
+.sim-field input:focus,
+.sim-field select:focus,
+.sim-field textarea:focus {
   border-color: var(--sim-teal);
   background: #fff;
   box-shadow: 0 0 0 3px rgba(8, 127, 131, 0.11);
 }
 
-.sim-field input[aria-invalid="true"] {
+.sim-field input[aria-invalid="true"],
+.sim-field select[aria-invalid="true"],
+.sim-field textarea[aria-invalid="true"] {
   border-color: #b7473d;
+}
+
+.sim-character-count {
+  justify-self: end;
+  color: var(--sim-muted);
+  font-size: 0.75rem;
+}
+
+.sim-help-description {
+  display: grid;
+  gap: 7px;
+  margin-top: 20px;
+  color: var(--sim-ink);
+}
+
+.sim-help-description > span {
+  color: var(--sim-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.sim-help-description p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
 }
 
 .sim-field-error,
@@ -547,6 +790,17 @@
   border: 1px solid var(--sim-line);
   border-radius: 10px;
   background: #fcfdfc;
+}
+
+.sim-review-subtitle {
+  margin: 22px 0 12px;
+  color: var(--sim-ink);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.sim-review-subtitle + .sim-charge-list {
+  margin-bottom: 14px;
 }
 
 .sim-detail-grid {
@@ -860,6 +1114,81 @@
   font-variant-numeric: tabular-nums;
 }
 
+.sim-folio-balance {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--sim-line);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.sim-folio-balance > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--sim-muted);
+  font-size: 0.85rem;
+}
+
+.sim-folio-balance strong {
+  color: var(--sim-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-folio-balance .sim-folio-outstanding {
+  padding-top: 11px;
+  border-top: 1px solid var(--sim-line);
+  color: var(--sim-ink);
+  font-weight: 750;
+}
+
+.sim-folio-outstanding strong {
+  color: var(--sim-teal-dark);
+  font-size: 1.05rem;
+}
+
+.sim-checkin-payment-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-checkin-payment-outcomes .sim-button {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.sim-payment-feedback {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--sim-line);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.sim-payment-feedback.is-approved {
+  border-color: rgba(8, 127, 131, 0.22);
+  background: #f1f9f7;
+  color: var(--sim-teal-dark);
+}
+
+.sim-payment-feedback.is-attention {
+  border-color: rgba(183, 71, 61, 0.18);
+  background: #fff6f4;
+  color: #a53d34;
+}
+
+.sim-button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
 .sim-receipt {
   padding: 20px;
   border: 1px solid var(--sim-line);
@@ -1102,6 +1431,30 @@
     grid-template-columns: 1fr;
   }
 
+  .simulator-content.is-manager-view {
+    width: 100%;
+  }
+
+  .sim-manager-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-manager-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-manager-room-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-manager-record-heading {
+    flex-direction: column;
+  }
+
+  .sim-manager-screen {
+    padding: 24px 18px;
+  }
+
   .sim-journey-card {
     min-height: 142px;
     padding: 18px;
@@ -1129,6 +1482,10 @@
     min-height: 50px;
     padding: 12px 14px;
     font-size: 0.84rem;
+  }
+
+  .sim-checkin-payment-outcomes {
+    grid-template-columns: 1fr;
   }
 
   .sim-actions {
