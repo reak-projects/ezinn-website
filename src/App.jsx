@@ -1,7 +1,9 @@
 import { lazy, Suspense, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
+import ProductDemo from "./sections/ProductDemo";
 import ExploreFeatures from "./sections/ExploreFeatures";
+import PublicSimulatorPreview from "./sections/PublicSimulatorPreview";
 import HowItWorks from "./sections/HowItWorks";
 import Product from "./sections/Product";
 import Benefits from "./sections/Benefits";
@@ -42,7 +44,9 @@ export default function App() {
       <Navbar onDemoClick={() => setIsDemoModalOpen(true)} />
       <main>
         <Hero onDemoClick={() => setIsDemoModalOpen(true)} />
+        <ProductDemo />
         <ExploreFeatures />
+        <PublicSimulatorPreview onDemoClick={() => setIsDemoModalOpen(true)} />
         <HowItWorks />
         <Product />
         <Benefits />

@@ -1,0 +1,189 @@
+.public-preview-section {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(178, 221, 226, 0.34), transparent 42%),
+    var(--ez-bg);
+}
+
+.public-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(340px, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 8vw, 100px);
+}
+
+.public-preview-copy {
+  max-width: 520px;
+}
+
+.public-preview-copy .section-subtitle {
+  margin-bottom: 22px;
+}
+
+.public-preview-notice {
+  margin-bottom: 26px;
+  padding-left: 14px;
+  border-left: 3px solid var(--ez-accent);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.public-preview-demo-button {
+  min-height: 48px;
+}
+
+.public-preview-device {
+  position: relative;
+  width: min(100%, 480px);
+  justify-self: center;
+  padding: 18px 18px 0;
+  border: 1px solid rgba(32, 40, 44, 0.17);
+  border-radius: 22px 22px 12px 12px;
+  background: linear-gradient(145deg, #fff, #e9eeee);
+  box-shadow: 0 28px 60px rgba(32, 40, 44, 0.17);
+}
+
+.public-preview-device-top {
+  display: flex;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.public-preview-device-top span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #738085;
+}
+
+.public-preview-screen {
+  display: flex;
+  min-height: 355px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 5vw, 40px);
+  border: 1px solid rgba(32, 40, 44, 0.12);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(178, 221, 226, 0.4), transparent 55%),
+    #fff;
+  text-align: center;
+}
+
+.public-preview-screen-brand {
+  align-self: flex-start;
+  margin-bottom: auto;
+  color: var(--ez-primary-dark);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.public-preview-screen-brand span {
+  margin-left: 5px;
+  color: var(--ez-text-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+.public-preview-welcome-mark {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin: 18px 0;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 142, 155, 0.1);
+  color: var(--ez-primary);
+  font: italic 700 2rem / 1 Georgia, "Times New Roman", serif;
+}
+
+.public-preview-step-count {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin: 12px 0 20px;
+  color: var(--ez-primary-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.public-preview-screen h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+}
+
+.public-preview-screen-description {
+  max-width: 340px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+.public-preview-screen-button {
+  min-height: 46px;
+  margin-top: auto;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ez-primary);
+  color: var(--ez-white);
+  font: 700 0.92rem / 1.2 var(--ez-font);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.public-preview-screen-button:hover {
+  transform: translateY(-1px);
+  background: var(--ez-primary-dark);
+}
+
+.public-preview-screen-button:focus-visible,
+.public-preview-back-button:focus-visible {
+  outline: 3px solid rgba(0, 142, 155, 0.45);
+  outline-offset: 3px;
+}
+
+.public-preview-device-base {
+  display: block;
+  height: 10px;
+  margin: 0 -18px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(90deg, #c8d0d1, #f7f8f8, #c8d0d1);
+}
+
+.public-preview-back-button {
+  display: block;
+  min-height: 44px;
+  margin: 6px auto 0;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ez-primary-dark);
+  font: 600 0.84rem / 1.2 var(--ez-font);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .public-preview-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .public-preview-device {
+    width: min(100%, 420px);
+  }
+
+  .public-preview-screen {
+    min-height: 320px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-preview-screen-button {
+    transition: none;
+  }
+}

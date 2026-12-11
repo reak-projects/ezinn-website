@@ -18,7 +18,7 @@
   background: var(--ez-white);
   border-radius: var(--ez-radius-lg);
   width: 100%;
-  max-width: 520px;
+  max-width: 620px;
   max-height: 90vh;
   overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
@@ -105,7 +105,9 @@
 }
 
 .form-group input,
-.form-group textarea {
+.form-group textarea,
+.form-group select {
+  width: 100%;
   padding: 12px 14px;
   font-size: 0.95rem;
   border: 1px solid var(--ez-border);
@@ -117,7 +119,8 @@
 }
 
 .form-group input:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.form-group select:focus {
   outline: none;
   border-color: var(--ez-primary);
   background: var(--ez-white);
@@ -125,7 +128,8 @@
 }
 
 .form-group input.error,
-.form-group textarea.error {
+.form-group textarea.error,
+.form-group select.error {
   border-color: #ef4444;
   background: rgba(239, 68, 68, 0.05);
 }
@@ -134,10 +138,59 @@
   resize: vertical;
 }
 
+.demo-consent-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1px solid var(--ez-border);
+  border-radius: var(--ez-radius);
+}
+
+.demo-consent-group legend {
+  padding: 0 6px;
+  color: var(--ez-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.demo-consent-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ez-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.demo-consent-option input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-top: 2px;
+  accent-color: var(--ez-primary);
+}
+
+.demo-consent-option input:focus-visible {
+  outline: 3px solid rgba(0, 142, 155, 0.35);
+  outline-offset: 2px;
+}
+
 .error-message {
   font-size: 0.8rem;
   color: #ef4444;
   margin-top: 4px;
+}
+
+.demo-consent-group > .error-message {
+  margin-top: -8px;
+}
+
+.demo-submit-button {
+  width: 100%;
+  margin-top: 8px;
 }
 
 .demo-success-state {

@@ -5,6 +5,17 @@ import nodemailer from "nodemailer";
 const endpointPath = "/api/demo-request";
 const maxBodyBytes = 16 * 1024;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const propertyTypes = new Set(["Hotel", "Motel", "Resort", "Hospitality Group"]);
+
+function sanitizeText(value) {
+  return Array.from(value.normalize("NFC"), (character) => {
+    const codePoint = character.codePointAt(0);
+    return codePoint < 32 || codePoint === 127 ? " " : character;
+  })
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
 class RequestError extends Error {
   constructor(status, message, fields) {
@@ -85,7 +96,7 @@ function validateDemoRequest(body) {
       return "";
     }
 
-    const trimmed = value.trim();
+    const trimmed = sanitizeText(value);
     if (required && !trimmed) fields[key] = `${label} is required.`;
     if (trimmed.length > maxLength) fields[key] = `${label} is too long.`;
     return trimmed;
@@ -94,25 +105,52 @@ function validateDemoRequest(body) {
   const fullName = readText("fullName", "Full name", 120);
   const email = readText("email", "Work email", 254);
   const company = readText("company", "Hotel / Company name", 160);
-  const phone = readText("phone", "Phone number", 40);
-  const properties = readText("properties", "Number of properties", 16);
-  const message = readText("message", "Message", 5000, false);
+  const country = readText("country", "Country", 100);
+  const city = readText("city", "City", 100);
+  const propertyType = readText("propertyType", "Property type", 40);
+  const roomCount = readText("roomCount", "Number of rooms", 16);
+  const currentPms = readText("currentPms", "Current PMS", 160, false);
+  const phone = readText("phone", "Phone number", 40, false);
+  const message = readText("message", "Message", 2000, false);
+  const contactConsent = body.contactConsent;
+  const whatsappConsent = body.whatsappConsent === undefined ? false : body.whatsappConsent;
 
   if (email && !emailPattern.test(email)) {
     fields.email = "Please enter a valid work email.";
   }
-  if (phone && /[\r\n]/.test(phone)) {
-    fields.phone = "Please enter a valid phone number.";
+  if (propertyType && !propertyTypes.has(propertyType)) {
+    fields.propertyType = "Select a valid property type.";
   }
-  if (properties && (!/^\d+$/.test(properties) || !Number.isSafeInteger(Number(properties)) || Number(properties) < 1)) {
-    fields.properties = "Number of properties must be a positive whole number.";
+  if (roomCount && (!/^\d+$/.test(roomCount) || !Number.isSafeInteger(Number(roomCount)) || Number(roomCount) < 1)) {
+    fields.roomCount = "Number of rooms must be a positive whole number.";
+  }
+  if (typeof contactConsent !== "boolean" || !contactConsent) {
+    fields.contactConsent = "Consent to be contacted is required.";
+  }
+  if (typeof whatsappConsent !== "boolean") {
+    fields.whatsappConsent = "WhatsApp consent must be true or false.";
+  } else if (whatsappConsent && !phone) {
+    fields.phone = "A phone number is required to opt in to WhatsApp communication.";
   }
 
   if (Object.keys(fields).length) {
     throw new RequestError(400, "Please correct the highlighted fields.", fields);
   }
 
-  return { fullName, email, company, phone, properties, message };
+  return {
+    fullName,
+    email,
+    company,
+    country,
+    city,
+    propertyType,
+    roomCount,
+    currentPms,
+    phone,
+    message,
+    contactConsent,
+    whatsappConsent,
+  };
 }
 
 function smtpConfiguration(env) {
@@ -239,12 +277,18 @@ export function createDemoRequestHandler({
       const text = [
         "New EZinn Request a Demo submission",
         "",
-        `Full Name: ${details.fullName}`,
-        `Work Email: ${details.email}`,
-        `Hotel / Company Name: ${details.company}`,
-        `Phone Number: ${details.phone}`,
-        `Number of Properties: ${details.properties}`,
+        `Contact Name: ${details.fullName}`,
+        `Business Email: ${details.email}`,
+        `Company / Property Name: ${details.company}`,
+        `Country: ${details.country}`,
+        `City: ${details.city}`,
+        `Property Type: ${details.propertyType}`,
+        `Number of Rooms: ${details.roomCount}`,
+        `Current PMS: ${details.currentPms || "(not provided)"}`,
+        `Phone Number: ${details.phone || "(not provided)"}`,
         `Optional Message: ${details.message || "(not provided)"}`,
+        `Contact Consent: ${details.contactConsent ? "Yes" : "No"}`,
+        `WhatsApp Communication Consent: ${details.whatsappConsent ? "Yes" : "No"}`,
         `Submission Date and Time (UTC): ${submittedAt}`,
       ].join("\n");
       const info = await transport.sendMail({
@@ -268,7 +312,9 @@ export function createDemoRequestHandler({
         throw new Error("One or more recipients did not accept the email.");
       }
 
-      sendJson(response, 200, { message: "Demo request email accepted." });
+      sendJson(response, 200, {
+        message: "Your demo request has been received and is pending EZinn review.",
+      });
     } catch (error) {
       if (error instanceof RequestError) {
         sendJson(response, error.status, {

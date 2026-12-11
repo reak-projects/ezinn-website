@@ -150,7 +150,7 @@ export default function CinematicExperience() {
             <video
               ref={videoRef}
               className="cinematic-video"
-              src="/gemini_generated_video_e42a8756.mp4"
+              src="/full_video.mp4"
               autoPlay
               muted
               playsInline

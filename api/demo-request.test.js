@@ -8,9 +8,15 @@ const validRequest = {
   fullName: "Avery Smith",
   email: "avery@example.com",
   company: "Harbor Hotel",
+  country: "United States",
+  city: "Portland",
+  propertyType: "Hotel",
+  roomCount: "80",
+  currentPms: "Sample PMS",
   phone: "+1 555 010 2000",
-  properties: "5",
   message: "Please contact me next week.",
+  contactConsent: true,
+  whatsappConsent: false,
 };
 
 const testEnv = {
@@ -82,12 +88,18 @@ test("Vercel function accepts the platform-parsed request body and sends via SMT
       testEnv.DEMO_RECIPIENT_EMAIL.split(",").map((address) => address.trim()),
     );
     for (const [label, value] of [
-      ["Full Name", validRequest.fullName],
-      ["Work Email", validRequest.email],
-      ["Hotel / Company Name", validRequest.company],
+      ["Contact Name", validRequest.fullName],
+      ["Business Email", validRequest.email],
+      ["Company / Property Name", validRequest.company],
+      ["Country", validRequest.country],
+      ["City", validRequest.city],
+      ["Property Type", validRequest.propertyType],
+      ["Number of Rooms", validRequest.roomCount],
+      ["Current PMS", validRequest.currentPms],
       ["Phone Number", validRequest.phone],
-      ["Number of Properties", validRequest.properties],
       ["Optional Message", validRequest.message],
+      ["Contact Consent", "Yes"],
+      ["WhatsApp Communication Consent", "No"],
       ["Submission Date and Time (UTC)", "2026-11-04T04:37:56.000Z"],
     ]) {
       assert.ok(sentMessage.text.includes(`${label}: ${value}`), `Missing email field ${label}`);
@@ -113,13 +125,57 @@ test("Vercel function returns validation failures without sending", async () => 
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...validRequest, email: "invalid" }),
+      body: JSON.stringify({
+        ...validRequest,
+        email: "invalid",
+        contactConsent: false,
+        whatsappConsent: true,
+        phone: "",
+      }),
     });
     const result = await response.json();
 
     assert.equal(response.status, 400);
     assert.equal(typeof result.fields.email, "string");
+    assert.equal(typeof result.fields.contactConsent, "string");
+    assert.equal(typeof result.fields.phone, "string");
     assert.equal(sendAttempts, 0);
+  });
+});
+
+test("Vercel function rejects missing required fields and accepts WhatsApp opt-out", async () => {
+  let sendAttempts = 0;
+  const handler = createVercelDemoRequestHandler({
+    env: testEnv,
+    createTransport: () => ({
+      sendMail: async () => {
+        sendAttempts += 1;
+        return {
+          accepted: testEnv.DEMO_RECIPIENT_EMAIL.split(",").map((address) => address.trim()),
+        };
+      },
+    }),
+  });
+
+  await withVercelApi(handler, async (url) => {
+    const missingResponse = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+    });
+    const missingResult = await missingResponse.json();
+    assert.equal(missingResponse.status, 400);
+    for (const field of ["fullName", "email", "company", "country", "city", "propertyType", "roomCount", "contactConsent"]) {
+      assert.equal(typeof missingResult.fields[field], "string");
+    }
+
+    const noPhoneResponse = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...validRequest, phone: "", whatsappConsent: false }),
+    });
+    assert.equal(noPhoneResponse.status, 200);
+    assert.equal(sendAttempts, 1);
   });
 });
 

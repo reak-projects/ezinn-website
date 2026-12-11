@@ -1,0 +1,43 @@
+.product-demo-section {
+  background: #172326;
+}
+
+.product-demo-heading {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.product-demo-heading .section-title {
+  color: var(--ez-white);
+}
+
+.product-demo-heading .section-subtitle {
+  max-width: none;
+  margin: 0;
+  color: rgba(252, 252, 251, 0.72);
+}
+
+.product-demo-player {
+  display: block;
+  width: min(100%, 1000px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--ez-radius-lg);
+  background: #101719;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .product-demo-heading {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .product-demo-player {
+    min-height: 240px;
+    aspect-ratio: auto;
+  }
+}
