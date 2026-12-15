@@ -45,7 +45,7 @@ export default function App() {
       <main>
         <Hero onDemoClick={() => setIsDemoModalOpen(true)} />
         <ProductDemo />
-        <ExploreFeatures />
+        <ExploreFeatures onDemoClick={() => setIsDemoModalOpen(true)} />
         <PublicSimulatorPreview onDemoClick={() => setIsDemoModalOpen(true)} />
         <HowItWorks />
         <Product />
